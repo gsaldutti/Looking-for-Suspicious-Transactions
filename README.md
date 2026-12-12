@@ -1,3 +1,24 @@
+# Detecting unusual credit card transactions
+
+**350 of 3,500 transactions (10%) were under $2.** Small charges were common enough in this dataset that the amount alone offered little evidence of unauthorized use.
+
+## Comparing cardholders
+
+I grouped transactions by cardholder and used hvPlot to compare spending over time. Cardholder 18 showed several spending spikes, while cardholder 2 had a more consistent pattern. I would check those spikes against cardholder 18’s own previous purchases.
+
+![Transaction amounts over time for cardholders 2 and 18](Images/Analysis_CH_2_18.png)
+
+## Reviewing corporate card activity
+
+For cardholder 25, I used monthly box plots in Plotly Express to look for unusually large purchases. The request concerned the first quarter of 2018. Within that quarter, January and March showed outliers. February did not. The chart also shows outliers from April through June.
+
+![Monthly spending distributions for cardholder 25](Images/Analysis_Holder25.png)
+
+**Recommended follow-up** — Compare the flagged transactions with merchant records, receipts and cardholder authorization before classifying them as fraud.
+
+<details>
+<summary>Original coursework and supporting material</summary>
+
 # Looking-for-Suspicious-Transactions
 
 ![fraudster](Images/credit_card_fraudster.jpg)
@@ -33,11 +54,9 @@ Using a Jupyter Notebook, your report should do the following:
 Some fraudsters hack a credit card by making several small payments (generally less than $2.00), which are typically ignored by cardholders. Count the transactions that are less than $2.00 per cardholder. 
 
 ### Question 2
+
+
 Is there any evidence to suggest that a credit card has been hacked? Explain your rationale.
-
-*Answer*: 
-Isolating the payments that are less than 2.00 per cardholder I found a total of 350 transactions out of 3500, what is not sufficient to say that any cardholder has in fact been hacked or not.
-
 
 ## Instructions 3
 Verify if there are any fraudulent transactions in the history of two of the most important customers of the firm. For privacy reasons, you only know that their cardholders' IDs are 18 and 2.
@@ -49,13 +68,6 @@ Using hvPlot, create a line plot representing the time series of transactions ov
 
 What difference do you observe between the consumption patterns? Does the difference suggest a fraudulent transaction? Explain your rationale.
 
-*Answer*: 
-
-![CardHolder2_18](Images/Analysis_CH_2_18.png)
-
-After visually analyzed the spending patterns, it can be concluded that there may be some fraudulent transactions in the cardholder 18 records since there are some anomalous amounts throughout the year that break the typical spending pattern that can be seen on cardholder 2.
-
-
 ## Instructions 4
 
 The CEO of the biggest customer of the firm suspects that someone has used her corporate credit card without authorization in the first quarter of 2018 to pay quite expensive restaurant bills. You are asked to find any anomalous transactions during that period.
@@ -66,8 +78,4 @@ Using Plotly Express, create a series of six box plots, one for each month, in o
 ### Question 4
 Do you notice any anomalies? Describe your observations and conclusions.
 
-*Answer*: 
-
-![CardHolder_25](Images/Analysis_Holder25.png)
-
-It can be concluded that cardholder 25 has been hacked along all the first semester of 2018 due to the high and consistent expenditures, except for February where there are not anomalous transactions.
+</details>
